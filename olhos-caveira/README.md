@@ -215,6 +215,10 @@ Validation was no longer limited to the technical side: the behavior was observe
 
 `POC-KAME-EYE-002C_IrisGaze_Numb_Lifeless.ino` is the versioned copy of the functional baseline code.
 
+## License
+
+The original source code for this project is licensed under the [MIT License](../LICENSE), with copyright attributed to Joselio Carneiro. Third-party libraries and components remain subject to their respective licenses and terms.
+
 ---
 
 ### 🤖 Human Designed. AI Assisted.
