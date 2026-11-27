@@ -91,6 +91,10 @@ docs/
 
 The code files are records of development and validation versions of a scenic project. Components, power supply, current requirements, and physical construction must be properly sized and verified before reproducing any part of the project.
 
+## 📄 License
+
+Unless otherwise noted, the original source code in this repository is licensed under the [MIT License](LICENSE), with copyright attributed to Joselio Carneiro. Third-party libraries, components, and external materials remain subject to their respective licenses and terms.
+
 ## 🎃 Result
 
 Arthuween evolved from a collection of POCs into a complete experiment involving **engineering, scenery, software, hardware, procedural behavior, and human experience**.
