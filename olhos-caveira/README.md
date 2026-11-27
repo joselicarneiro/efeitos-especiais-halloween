@@ -128,7 +128,9 @@ Removed from the final project.
 
 ### Blink
 
-Not used because the skull has no eyelids.
+Blinking was not implemented in the 002C baseline because the skull has no mechanical eyelids.
+
+For version 2.0, graphical eye-opening, eye-closing, and blinking animations are planned to be drawn directly on the displays. They do not require mechanical eyelids and do not retroactively change the historical version's scope.
 
 ### Image-based animation
 
@@ -216,6 +218,10 @@ The next proposed evolution brings that idea back and expands the character's be
 **Getting closer causes tension and agitation. Moving away brings calm and, gradually, sleep.**
 
 Visitor distance will be one of the stimuli driving the character's reactions. When sufficient spatial information is available, the eyes may track the visitor's position.
+
+**AWAKENING** should begin when a person enters the maximum interaction range, provided that no other person is already inside that area. This represents a visitor arriving while the character is at rest, rather than any small distance change while someone is already present.
+
+In the Digital Basic configuration, a single ultrasonic sensor provides presence/proximity and distance information. It does not identify the visitor's lateral position and, by itself, cannot direct the gaze left or right.
 
 ### Planned behavioral states
 
@@ -306,6 +312,14 @@ In this configuration, the Arduino and sensor would provide distance information
 
 This is an architectural proposal, not an implemented or validated system. The communication protocol, sampling rate, invalid-reading handling, and application behavior still need to be defined.
 
+With a single sensor, Digital Basic can react to presence and distance, but it does not have enough information to determine the person's lateral position. The gaze may react to approach and retreat, without lateral spatial tracking.
+
+### Digital Advanced — spatial localization evolution
+
+The advanced version may use multiple sensors or another localization technology to obtain spatial information about the visitor. With this data, the application may estimate the visitor's lateral position and orient the gaze accordingly.
+
+This evolution is conceptual and has not been implemented or validated. The localization technology, sensor arrangement, reading fusion, and interface between the presence controller and the application still need to be defined.
+
 ## Next steps
 
 1. Audit `Pupil_Gaze.zip` and identify the actual code version.
@@ -314,6 +328,7 @@ This is an architectural proposal, not an implemented or validated system. The c
 4. Define state-transition logic and waking/sleeping animations.
 5. Prototype distance sensing and behavioral responses.
 6. Separate the physical implementation from the Maria Joaquina Digital application, reusing the same behavioral logic wherever possible.
+7. Define the requirements and spatial-localization strategy for Digital Advanced, without attributing lateral tracking to the single-sensor configuration.
 
 The evolution must preserve 002C as a historical milestone and create clearly identified new versions without overwriting the frozen code.
 
