@@ -128,7 +128,9 @@ Retirado do projeto final.
 
 ### Blink
 
-Não utilizado porque a caveira não possui pálpebras.
+Na versão 002C, o comportamento de piscar não foi implementado porque a caveira não possui pálpebras mecânicas.
+
+Na evolução 2.0, estão planejadas animações gráficas de abertura, fechamento e piscadas, desenhadas nos próprios displays. Portanto, não dependem da construção de pálpebras mecânicas e não alteram retroativamente o escopo da versão histórica.
 
 ### Animação por imagens
 
@@ -216,6 +218,10 @@ A próxima evolução proposta recupera essa possibilidade e amplia o comportame
 **A aproximação provoca tensão e agitação. O afastamento provoca tranquilidade e, progressivamente, sono.**
 
 A distância do visitante será um dos estímulos para as reações da personagem. Quando houver informação espacial suficiente, os olhos poderão acompanhar sua posição.
+
+O **AWAKENING** deverá ocorrer quando uma pessoa entrar na distância máxima de interação, desde que não haja outra pessoa já dentro dessa área. Essa condição representa a chegada de um visitante a uma personagem que estava em repouso, e não qualquer pequena variação de distância enquanto alguém já está presente.
+
+Na configuração Digital Basic, um único sensor ultrassônico fornece informação de presença/proximidade e distância. Ele não identifica a posição lateral do visitante e, sozinho, não permite direcionar o olhar para a esquerda ou para a direita.
 
 ### Estados comportamentais planejados
 
@@ -306,6 +312,14 @@ Nesta configuração, o Arduino e o sensor forneceriam informações de distânc
 
 Esta é uma proposta de arquitetura, ainda sem implementação ou validação. O protocolo de comunicação, a frequência de leitura, o tratamento de leituras inválidas e o comportamento da aplicação ainda deverão ser definidos.
 
+Com um único sensor, a Digital Basic poderá reagir à presença e à distância, mas não terá informação suficiente para determinar a posição lateral da pessoa. O olhar poderá reagir à aproximação e ao afastamento, sem rastreamento espacial lateral.
+
+### Digital Advanced — evolução com localização espacial
+
+A versão avançada poderá utilizar múltiplos sensores ou outra tecnologia de localização para obter informação espacial sobre o visitante. Com esses dados, a aplicação poderá estimar sua posição lateral e orientar o olhar de forma coerente.
+
+Essa evolução é conceitual e permanece sem implementação ou validação. A tecnologia de localização, a disposição dos sensores, a fusão das leituras e a interface entre o controlador de presença e a aplicação ainda deverão ser definidos.
+
 ## Próximas etapas
 
 1. Auditar o `Pupil_Gaze.zip` e identificar a versão real do código.
@@ -314,6 +328,7 @@ Esta é uma proposta de arquitetura, ainda sem implementação ou validação. O
 4. Definir a lógica de transição entre estados e as animações de despertar/repouso.
 5. Prototipar a leitura de distância e a resposta comportamental.
 6. Separar a implementação física da aplicação Maria Joaquina Digital, reutilizando a mesma lógica comportamental sempre que possível.
+7. Definir os requisitos e a estratégia de localização espacial da Digital Advanced, sem atribuir rastreamento lateral à configuração de sensor único.
 
 A evolução deverá preservar o 002C como marco histórico e criar novas versões identificáveis, sem sobrescrever o código congelado.
 
