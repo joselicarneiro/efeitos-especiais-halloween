@@ -205,6 +205,118 @@ A investigação mostrou que o pull-down fazia parte do comportamento do módulo
 
 **Lição prática:** antes de modificar a placa, vale investigar o circuito de CS do módulo e testar seu comportamento com o GPIO explicitamente em LOW e HIGH.
 
+## Direção futura — Maria Joaquina 2.0
+
+A versão apresentada no Arthuween 2026 foi autônoma. A integração de sensores ultrassônicos para detectar visitantes e orientar o olhar foi considerada, mas permaneceu fora do escopo daquela instalação.
+
+A próxima evolução proposta recupera essa possibilidade e amplia o comportamento da personagem. Esta seção descreve a **visão planejada**; ela não deve ser interpretada como funcionalidade já implementada ou validada.
+
+### Princípio comportamental
+
+**A aproximação provoca tensão e agitação. O afastamento provoca tranquilidade e, progressivamente, sono.**
+
+A distância do visitante será um dos estímulos para as reações da personagem. Quando houver informação espacial suficiente, os olhos poderão acompanhar sua posição.
+
+### Estados comportamentais planejados
+
+| Estado | Intenção | Comportamento previsto |
+|---|---|---|
+| **SLEEPING** | Repouso | Olhos fechados; após a animação de fechamento, displays apagados |
+| **AWAKENING** | Despertar | Abertura dos olhos seguida de três ou quatro piscadas rápidas |
+| **NORMAL** | Atenção | Movimento expressivo; acompanhamento do visitante quando houver dados espaciais |
+| **STRESSED** | Agitação | Íris vermelha, movimentos rápidos e aleatórios quando alguém se aproxima excessivamente |
+| **NUMB** | Calmaria | Redução progressiva da tensão, movimentos lentos e menor expressividade durante o afastamento |
+
+Ciclo de referência:
+
+`SLEEPING → AWAKENING → NORMAL → STRESSED → NORMAL → NUMB → SLEEPING`
+
+Este é um ciclo conceitual, não uma sequência obrigatória. O percurso entre estados dependerá da presença, distância e movimento do visitante.
+
+**NUMB não será uma faixa rígida de distância.** Será uma transição comportamental relacionada ao afastamento e à redução gradual da tensão.
+
+Se o visitante retornar antes de a animação de fechamento terminar, a transição deverá ser interrompida ou revertida naturalmente, evitando reiniciar todo o despertar sem necessidade.
+
+### Animações de despertar e repouso
+
+O despertar deverá combinar abertura visual dos olhos com três ou quatro piscadas rápidas.
+
+O adormecimento deverá fechar os olhos progressivamente. O fechamento será desenhado nos próprios displays; não implica a construção de pálpebras mecânicas.
+
+Após a animação de fechamento, os displays poderão ser apagados. O desligamento não deverá substituir a animação: primeiro os olhos fecham graficamente, depois ocorre o apagamento.
+
+### BLACKOUT não é SLEEPING
+
+O **BLACKOUT** da implementação experimental existente foi acrescentado para reduzir o tempo em que os pixels permanecem continuamente iluminados. Ele cria intervalos temporários de descanso dos pixels sem alterar as cores ou representar o fechamento dos olhos.
+
+O futuro estado **SLEEPING** é comportamental e visual: a personagem adormece, executa uma animação de fechamento e só então os displays são apagados.
+
+São mecanismos com objetivos diferentes e não devem ser tratados como equivalentes.
+
+### Auditoria da versão experimental
+
+O arquivo `Pupil_Gaze.zip` foi identificado como candidato a uma evolução posterior da implementação, contendo referências aos comportamentos **STRESSED** e **BLACKOUT**.
+
+Antes de adotá-lo como versão oficial, será necessário:
+
+- comparar o código com o baseline congelado 002C;
+- identificar exatamente as alterações de comportamento e renderização;
+- confirmar que a inicialização dos dois displays foi preservada;
+- compilar com as versões corretas das bibliotecas;
+- validar em hardware os dois displays e todos os estados.
+
+Até essa auditoria, o 002C permanece como referência histórica congelada. O ZIP é apenas um candidato, não uma versão oficial validada.
+
+## Arquitetura HL-05 — Dual GC9A01 / Independent CS
+
+Foram recebidos os arquivos `LGFX_DinoKame.h`, `LGFX_DinoKame.cpp` e `PinConfig.h`, associados à arquitetura HL-05, baseada em LovyanGFX, barramento SPI2 compartilhado e sinais CS independentes para cada display.
+
+A configuração de pinos informada é:
+
+| Sinal | GPIO |
+|---|---:|
+| SCK | 10 |
+| MOSI | 11 |
+| DC | 12 |
+| RESET | 13 |
+| CS esquerdo | 5 |
+| CS direito | 21 |
+
+Resolução informada: 240 × 240 por display.
+
+**Status: recebido, pendente de auditoria e validação.** Os arquivos HL-05 ainda não estão publicados neste repositório. Antes de considerar essa arquitetura como baseline, será necessário revisar a configuração LovyanGFX, conferir as dependências e compilar o projeto, além de testar a inicialização e o controle independente dos dois módulos no hardware efetivamente utilizado.
+
+A HL-05 não substitui nem altera retroativamente a configuração validada do POC-KAME-EYE-002C.
+
+## Maria Joaquina Digital
+
+Também está prevista uma possível versão inteiramente digital da personagem, exibida em um monitor ou TV. A intenção é permitir que outras pessoas experimentem a Maria Joaquina sem precisar possuir a caveira física ou os displays GC9A01.
+
+### Digital Basic — conceito inicial
+
+Componentes previstos:
+
+- computador ou notebook;
+- monitor ou TV;
+- Arduino;
+- um sensor ultrassônico SR4;
+- aplicação Maria Joaquina Digital.
+
+Nesta configuração, o Arduino e o sensor forneceriam informações de distância à aplicação. A personagem seria renderizada na tela do computador.
+
+Esta é uma proposta de arquitetura, ainda sem implementação ou validação. O protocolo de comunicação, a frequência de leitura, o tratamento de leituras inválidas e o comportamento da aplicação ainda deverão ser definidos.
+
+## Próximas etapas
+
+1. Auditar o `Pupil_Gaze.zip` e identificar a versão real do código.
+2. Receber e publicar os arquivos HL-05 com sua documentação de dependências.
+3. Compilar e validar a arquitetura de dois displays com CS independentes.
+4. Definir a lógica de transição entre estados e as animações de despertar/repouso.
+5. Prototipar a leitura de distância e a resposta comportamental.
+6. Separar a implementação física da aplicação Maria Joaquina Digital, reutilizando a mesma lógica comportamental sempre que possível.
+
+A evolução deverá preservar o 002C como marco histórico e criar novas versões identificáveis, sem sobrescrever o código congelado.
+
 ## Resultado
 
 Maria Joaquina foi instalada no Arthuween 2026 e fez muito sucesso com o público.
