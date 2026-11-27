@@ -163,6 +163,10 @@ The version registered in this repository is:
 
 It preserves the version containing the strong-storm behavior used during the final tests.
 
+## License
+
+The original source code for this project is licensed under the [MIT License](../LICENSE), with copyright attributed to Joselio Carneiro. Third-party libraries and components remain subject to their respective licenses and terms.
+
 ---
 
 ### 🤖 Human Designed. AI Assisted.
